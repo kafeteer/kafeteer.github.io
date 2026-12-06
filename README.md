@@ -18,7 +18,7 @@ assets/fonts/*.woff2        self-hosted Inter + Inter Tight (latin subsets)
 .nojekyll                   skip Jekyll processing
 ```
 
-Apps: `billpad`, `expensepad`, `shoppad`, `incomepad`, `paletteer`.
+Apps: `billpad`, `expensepad`, `shoppad`, `incomepad`, `paletteer`, `zaimu`.
 
 ## Privacy policy URLs
 
@@ -30,6 +30,7 @@ https://kafeteer.github.io/expensepad/privacy.html
 https://kafeteer.github.io/shoppad/privacy.html
 https://kafeteer.github.io/incomepad/privacy.html
 https://kafeteer.github.io/paletteer/privacy.html
+https://kafeteer.com/zaimu/privacy
 ```
 
 Policy text was copied from the previous WordPress and Framer pages. Billpad uses the
