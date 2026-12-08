@@ -55,6 +55,12 @@ below.
 > and the App Store privacy declaration ("no data collected"). The Framer wording is the one
 > reproduced here. Retire the WordPress page so the two can't diverge again.
 
+## Cache busting
+
+GitHub Pages lets browsers cache files for 10 minutes, so every page links its CSS and JS with a
+`?v=YYYYMMDD` query. After changing anything in `assets/`, bump that value on every page,
+or a visitor can get the new HTML with the old stylesheet.
+
 ## Local preview
 
 ```sh

@@ -47,12 +47,12 @@
     }
 
     function jump(index) {
-      track.scrollTo({ left: positionOf(index), behavior: "instant" });
+      track.scrollTo({ left: positionOf(index), behavior: "auto" });
     }
 
     function go(index) {
       target = Math.max(0, Math.min(slides.length - 1, index));
-      track.scrollTo({ left: positionOf(target), behavior: reduceMotion.matches ? "instant" : "smooth" });
+      track.scrollTo({ left: positionOf(target), behavior: reduceMotion.matches ? "auto" : "smooth" });
     }
 
     function paint() {

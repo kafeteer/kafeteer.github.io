@@ -764,8 +764,8 @@ a.store-badge:hover { opacity: 0.86; }
 }
 
 /* Zaimu Pro perks, the same five cards the in-app paywall deals. The band
-   breaks out of the reading column to the full window, shows up to four
-   cards with a glimpse of the neighbours on both sides, and loops. */
+   breaks out of the reading column, shows up to three cards with a glimpse
+   of the neighbours on both sides, and loops. */
 .pro {
   position: relative;
   z-index: 1;
@@ -800,13 +800,12 @@ a.store-badge:hover { opacity: 0.86; }
   --peek: 28px;
   --gap: 14px;
   container-type: inline-size;
-  max-width: 1440px;
+  max-width: 1320px;
   margin: 12px auto 0;
 }
 
 @container (min-width: 600px) { .carousel-track { --per: 2; --peek: 48px; --gap: 16px; } }
-@container (min-width: 900px) { .carousel-track { --per: 3; } }
-@container (min-width: 1180px) { .carousel-track { --per: 4; --peek: 64px; } }
+@container (min-width: 900px) { .carousel-track { --per: 3; --peek: 64px; } }
 
 .carousel-track {
   position: relative;
