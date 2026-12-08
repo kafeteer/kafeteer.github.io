@@ -763,9 +763,20 @@ a.store-badge:hover { opacity: 0.86; }
   .featured-actions { margin-left: 0; }
 }
 
-/* Zaimu Pro perks, the same five cards the in-app paywall deals. The track
-   bleeds into the page gutter so the next card peeks in from the edge. */
-.pro { margin-top: 56px; }
+/* Zaimu Pro perks, the same five cards the in-app paywall deals. The band
+   breaks out of the reading column to the full window, shows up to four
+   cards with a glimpse of the neighbours on both sides, and loops. */
+.pro {
+  position: relative;
+  z-index: 1;
+  margin: 0 -24px;
+}
+
+.pro-head {
+  max-width: 668px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
 
 .pro-title {
   margin: 0;
@@ -782,18 +793,33 @@ a.store-badge:hover { opacity: 0.86; }
   color: var(--muted);
 }
 
-.carousel { margin-top: 12px; }
+.wrap-cont { padding-top: 0; }
+
+.carousel {
+  --per: 1;
+  --peek: 28px;
+  --gap: 14px;
+  container-type: inline-size;
+  max-width: 1440px;
+  margin: 12px auto 0;
+}
+
+@container (min-width: 600px) { .carousel-track { --per: 2; --peek: 48px; --gap: 16px; } }
+@container (min-width: 900px) { .carousel-track { --per: 3; } }
+@container (min-width: 1180px) { .carousel-track { --per: 4; --peek: 64px; } }
 
 .carousel-track {
+  position: relative;
   display: flex;
-  gap: 14px;
-  margin: 0 -24px;
-  padding: 12px 24px 28px;
+  gap: var(--gap);
+  padding: 12px 0 28px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 24px;
+  scroll-padding-inline: calc(var(--peek) + var(--gap));
   scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--peek), #000 calc(100% - var(--peek)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--peek), #000 calc(100% - var(--peek)), transparent);
 }
 
 .carousel-track::-webkit-scrollbar { display: none; }
@@ -805,7 +831,7 @@ a.store-badge:hover { opacity: 0.86; }
 }
 
 .perk-card {
-  flex: 0 0 calc(100% - 44px);
+  flex: 0 0 calc((100cqw - 2 * var(--peek) - (var(--per) + 1) * var(--gap)) / var(--per));
   scroll-snap-align: start;
   padding: 26px 24px 22px;
   border: 1px solid var(--line);
@@ -948,6 +974,5 @@ a.store-badge:hover { opacity: 0.86; }
 }
 
 @media (max-width: 520px) {
-  .pro { margin-top: 44px; }
-  .perk-card { flex-basis: calc(100% - 28px); padding: 22px 20px 20px; }
+  .perk-card { padding: 22px 20px 20px; }
 }
