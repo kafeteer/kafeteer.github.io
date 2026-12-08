@@ -12,13 +12,25 @@ ink `#302D3E`, accent `#0099FF`. Auto light/dark via `prefers-color-scheme`.
 ```
 index.html                  app list
 <app>/privacy.html          privacy policy per app
+zaimu/index.html            Zaimu page, doubles as its App Store Support URL
 assets/style.css            all styles, shared by every page
+assets/carousel.js          Zaimu Pro perk carousel on /zaimu/
 assets/icons/*.png          App Store artwork, 256px
 assets/fonts/*.woff2        self-hosted Inter + Inter Tight (latin subsets)
 .nojekyll                   skip Jekyll processing
 ```
 
 Apps: `billpad`, `expensepad`, `shoppad`, `incomepad`, `paletteer`, `zaimu`.
+
+## Support URL
+
+Zaimu's App Store Support URL:
+
+```
+https://kafeteer.com/zaimu/
+```
+
+Zaimu App Store listing: https://apps.apple.com/app/id6783542375
 
 ## Privacy policy URLs
 

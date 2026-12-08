@@ -49,6 +49,11 @@
   --ring: rgba(48, 45, 62, 0.08);
   --chip-bg: rgba(48, 45, 62, 0.05);
   --glow: rgba(0, 153, 255, 0.07);
+  --brand-primary: #7468B1;
+  --brand-payable: #E08A45;
+  --brand-shopping: #D6BA6F;
+  --brand-suggestion: #47ABEF;
+  --brand-income: #64AD82;
 }
 
 /* Dark palette: explicitly picked with the toggle. */
@@ -67,6 +72,11 @@
   --ring: rgba(255, 254, 250, 0.10);
   --chip-bg: rgba(255, 254, 250, 0.07);
   --glow: rgba(77, 184, 255, 0.10);
+  --brand-primary: #75619E;
+  --brand-payable: #F0A05C;
+  --brand-shopping: #DFCA7C;
+  --brand-suggestion: #7BA4EE;
+  --brand-income: #7CD1A9;
 }
 
 /* Dark palette: inherited from the OS, unless light was explicitly picked. */
@@ -86,6 +96,11 @@
     --ring: rgba(255, 254, 250, 0.10);
     --chip-bg: rgba(255, 254, 250, 0.07);
     --glow: rgba(77, 184, 255, 0.10);
+    --brand-primary: #75619E;
+    --brand-payable: #F0A05C;
+    --brand-shopping: #DFCA7C;
+    --brand-suggestion: #7BA4EE;
+    --brand-income: #7CD1A9;
   }
 }
 
@@ -610,4 +625,329 @@ footer .sep { opacity: 0.5; }
   body { padding: 0; color: #000; background: #fff; }
   .topbar, .brand, .theme-toggle, footer { display: none; }
   .doc p, .doc ul { color: #222; }
+}
+
+/* The featured app: one raised card above the list, so the newest app leads
+   without changing the quiet rhythm of the rows below it. */
+.featured {
+  margin: 12px 0 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.featured-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.featured-link img {
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  border-radius: 18px;
+  outline: 1px solid var(--ring);
+  outline-offset: -1px;
+  background: var(--bg);
+  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.featured-link:hover img { transform: scale(1.04); }
+
+.featured .meta { display: block; min-width: 0; flex: 1; }
+
+.featured .name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: "Inter Tight", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.7px;
+  line-height: 1.3;
+}
+
+.featured .tag {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 15px;
+  letter-spacing: -0.28px;
+  line-height: 1.5;
+}
+
+.featured .lineage {
+  display: block;
+  margin-top: 8px;
+  color: var(--faint);
+  font-size: 13.5px;
+  letter-spacing: -0.14px;
+  line-height: 1.45;
+}
+
+.chip-accent {
+  color: var(--link);
+  background: var(--accent-soft);
+}
+
+.featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin: 18px 0 0 94px;
+}
+
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px 9px 14px;
+  border-radius: 100px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+  text-decoration: none;
+  transition: opacity 0.18s ease;
+}
+
+a.store-badge:hover { opacity: 0.86; }
+
+.store-badge svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  fill: currentColor;
+}
+
+
+.featured .more {
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.24px;
+  color: var(--link);
+  text-decoration: none;
+}
+
+.featured .more .go {
+  display: inline-block;
+  transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.featured .more:hover .go { transform: translateX(3px); }
+
+.featured-link:focus-visible { border-radius: 14px; }
+
+/* The support page for a single app reuses the doc layout; its call to
+   action sits right under the header. */
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin: 24px 0 0;
+}
+
+@media (max-width: 520px) {
+  .featured { padding: 18px; margin-left: -6px; margin-right: -6px; }
+  .featured-link { gap: 14px; }
+  .featured-link img { width: 60px; height: 60px; flex-basis: 60px; border-radius: 14px; }
+  .featured .name { font-size: 20px; }
+  .featured-actions { margin-left: 0; }
+}
+
+/* Zaimu Pro perks, the same five cards the in-app paywall deals. The track
+   bleeds into the page gutter so the next card peeks in from the edge. */
+.pro { margin-top: 56px; }
+
+.pro-title {
+  margin: 0;
+  font-family: "Inter Tight", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.8px;
+  line-height: 1.3;
+  color: var(--brand-primary);
+}
+
+.pro-sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.carousel { margin-top: 12px; }
+
+.carousel-track {
+  display: flex;
+  gap: 14px;
+  margin: 0 -24px;
+  padding: 12px 24px 28px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 24px;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar { display: none; }
+
+.carousel-track:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+  border-radius: var(--radius-lg);
+}
+
+.perk-card {
+  flex: 0 0 calc(100% - 44px);
+  scroll-snap-align: start;
+  padding: 26px 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.perk-card h3 {
+  margin: 0 0 16px;
+  font-family: "Inter Tight", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.6px;
+  line-height: 1.3;
+}
+
+.perk-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perk-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.perk-card li svg {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  margin-top: 1px;
+  fill: none;
+  stroke: var(--tint);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.perk-card li strong {
+  display: block;
+  font-family: "Inter Tight", "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: -6px;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* A 24px hit area around an 8px dot. */
+.carousel-dot {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carousel-dot::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--line);
+  box-shadow: inset 0 0 0 1px var(--ring);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.carousel-dot[aria-current="true"]::before {
+  background: var(--tint);
+  box-shadow: none;
+  transform: scale(1.2);
+}
+
+.carousel-arrow {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+}
+
+.carousel-arrow:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--link);
+  color: var(--link);
+}
+
+.carousel-arrow:disabled { opacity: 0.35; cursor: default; }
+
+.carousel-arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carousel-dot:focus-visible, .carousel-arrow:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+@media (max-width: 520px) {
+  .pro { margin-top: 44px; }
+  .perk-card { flex-basis: calc(100% - 28px); padding: 22px 20px 20px; }
 }
