@@ -668,13 +668,13 @@ a { color: var(--brand-text); }
 
 .everywhere {
   display: grid;
-  grid-template-columns: 1fr 260px;
+  grid-template-columns: 1fr 200px;
   gap: 32px;
-  align-items: end;
+  align-items: center;
 }
 
-.everywhere .watches { display: grid; gap: 24px; justify-items: center; }
-.everywhere .watch { width: 190px; }
+.everywhere .watches { display: grid; gap: 12px; justify-items: center; }
+.everywhere .watch { width: 140px; }
 
 .caption-row {
   display: grid;
@@ -915,7 +915,7 @@ footer a:hover { color: var(--ink); }
   .full-copy { flex: none; }
   .merge, .support { grid-template-columns: 1fr; }
   .everywhere { grid-template-columns: 1fr; }
-  .everywhere .watches { grid-template-columns: repeat(2, auto); justify-content: center; }
+  .everywhere .watches { grid-template-columns: repeat(3, auto); justify-content: center; gap: 20px; }
   .perk, .perk:nth-child(4), .perk:nth-child(5) { grid-column: span 3; }
 
 }
