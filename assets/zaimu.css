@@ -610,6 +610,54 @@ a { color: var(--brand-text); }
 .tile .pair .phone { width: min(44%, 270px); height: max-content; }
 .tile .pair .phone + .phone { margin-top: 56px; }
 
+/* A piece of the screen lifted above the phone, as on the App Store posters:
+   a notification or a Live Activity. */
+.callout {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 236px;
+  width: min(86%, 380px);
+  transform: translateX(-50%);
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tile:hover .callout { transform: translateX(-50%) translateY(-6px); }
+
+/* Framed like the phones: the same dark metal bezel around the Live Activity. */
+.callout-activity {
+  top: 250px;
+  padding: 7px;
+  border-radius: 35px;
+  background: linear-gradient(145deg, #4A4A50, #1B1B1D 40%, #2C2C30);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 24px 48px -12px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.callout-activity img { width: 100%; border-radius: 28px; }
+
+.notification {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #FFFFFF;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.94);
+  color: rgba(0, 0, 0, 0.88);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  font-size: 15px;
+  line-height: 1.3;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.notification img { width: 38px; height: 38px; border-radius: 9px; }
+.notification div { flex: 1; display: grid; grid-template-columns: 1fr auto; }
+.notification b { font-weight: 600; }
+.notification span { font-size: 13px; color: rgba(0, 0, 0, 0.45); }
+.notification p { grid-column: 1 / -1; margin: 0; color: inherit; font-size: 15px; max-width: none; }
+
 .tile.dark { background: #1E1D21; color: #F4F1EE; border-color: rgba(255, 250, 245, 0.08); }
 .tile.dark p { color: #B7B2BA; }
 
