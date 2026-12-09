@@ -606,7 +606,7 @@ a { color: var(--brand-text); }
 
 .tile .shot .phone { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 30px 60px -20px rgba(36, 34, 40, 0.45); }
 
-.tile .pair { display: flex; gap: 20px; justify-content: center; padding-top: 48px; }
+.tile .pair { display: flex; gap: 20px; justify-content: center; padding-top: 54px; }
 .tile .pair .phone { width: min(44%, 270px); height: max-content; }
 .tile .pair .phone + .phone { margin-top: 56px; }
 
@@ -911,6 +911,7 @@ footer a:hover { color: var(--ink); }
   .tile, .tile.wide { grid-column: span 3; }
   .tile.full { flex-direction: column; height: 640px; gap: 0; padding: 30px 30px 0; }
   .full-copy { align-self: auto; }
+  .tile .pair { padding-top: 32px; }
   .full-copy { flex: none; }
   .merge, .support { grid-template-columns: 1fr; }
   .everywhere { grid-template-columns: 1fr; }
@@ -925,7 +926,7 @@ footer a:hover { color: var(--ink); }
   .tile, .tile.wide, .perk, .perk:nth-child(4), .perk:nth-child(5) { grid-column: span 6; }
   .tile { height: 560px; }
   .tile.full { height: 580px; }
-  .tile .pair { padding-top: 32px; }
+  .tile .pair { padding-top: 28px; }
   .tile .pair .phone { width: 48%; }
   .facts, .caption-row { grid-template-columns: 1fr; }
   .band { padding: 56px 24px; border-radius: 28px; }
