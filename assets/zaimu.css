@@ -408,6 +408,18 @@ a { color: var(--brand-text); }
 .stage .p-center { width: clamp(230px, 29vw, 360px); transform: translateX(-50%); z-index: 2; }
 .stage .p-right { width: clamp(200px, 25vw, 310px); top: 14%; transform: translateX(48%) rotate(6deg); }
 
+/* The side phones open out from behind the center one, like a fan. */
+.stage .p-left { animation: fan-left 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both; }
+.stage .p-right { animation: fan-right 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both; }
+
+@keyframes fan-left {
+  from { top: 4%; transform: translateX(-50%) rotate(0deg) scale(0.94); }
+}
+
+@keyframes fan-right {
+  from { top: 4%; transform: translateX(-50%) rotate(0deg) scale(0.94); }
+}
+
 .stage::after {
   content: "";
   position: absolute;
@@ -625,16 +637,17 @@ a { color: var(--brand-text); }
 
 .tile:hover .callout { transform: translateX(-50%) translateY(-6px); }
 
-/* Framed like the phones: the same dark metal bezel around the Live Activity. */
-.callout-activity {
-  top: 250px;
-  padding: 7px;
-  border-radius: 35px;
-  background: linear-gradient(145deg, #4A4A50, #1B1B1D 40%, #2C2C30);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 24px 48px -12px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.12);
-}
+/* The phone hangs from the top edge so the bottom of its screen shows, with the copy below it. */
+.tile.copy-below { padding: 0 30px 30px; }
 
-.callout-activity img { width: 100%; border-radius: 28px; }
+.tile.copy-below .shot {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin: 0 auto 28px;
+}
 
 .notification {
   display: flex;
@@ -902,6 +915,7 @@ footer a:hover { color: var(--ink); }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .tile .shot, .btn { transition: none; }
+  .stage .phone { animation: none; }
 }
 
 /* ---------- Responsive ---------- */
