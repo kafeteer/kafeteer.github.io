@@ -728,7 +728,7 @@ a { color: var(--brand-text); }
   inset: -1px;
   padding: 1px;
   border-radius: 24px;
-  background: var(--tint);
+  background: oklch(from var(--tint) l calc(c * 0.45) h / 0.5);
   pointer-events: none;
   -webkit-mask:
     linear-gradient(#000, transparent 44px),
