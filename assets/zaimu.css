@@ -812,6 +812,27 @@ a { color: var(--brand-text); }
 .fact span { display: block; margin-top: 6px; color: #B7B2BA; font-size: 15px; }
 .band a { color: #CFC5F5; }
 
+/* ---------- Apple Intelligence band ---------- */
+
+.ai-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  padding-bottom: 0;
+}
+
+.ai-copy { align-self: center; padding-bottom: 88px; }
+.ai-copy > p { margin: 18px 0 0; max-width: 520px; color: #BDB8C2; font-size: 18px; }
+.ai-list { display: grid; gap: 14px; margin: 32px 0 0; padding: 0; list-style: none; }
+.ai-list li { padding-left: 16px; border-left: 2px solid color-mix(in srgb, var(--suggestion) 55%, transparent); }
+.ai-list strong { display: block; font-family: "Inter Tight", sans-serif; font-size: 17px; letter-spacing: -0.015em; }
+.ai-list span { color: #B7B2BA; font-size: 15px; }
+.ai-copy > .ai-note { margin-top: 28px; color: #8F8A94; font-size: 14px; }
+
+.ai-phones { display: flex; gap: 22px; justify-content: center; align-items: center; padding-bottom: 88px; }
+.ai-phones .phone { width: min(48%, 290px); height: max-content; transform: translateY(-36px); }
+.ai-phones .phone + .phone { transform: translateY(48px); }
+
 /* ---------- FAQ and support ---------- */
 
 .support {
@@ -931,6 +952,11 @@ footer a:hover { color: var(--ink); }
   .everywhere { grid-template-columns: 1fr; }
   .everywhere .watches { grid-template-columns: repeat(3, auto); justify-content: center; gap: 20px; }
   .perk, .perk:nth-child(4), .perk:nth-child(5) { grid-column: span 3; }
+  .ai-band { grid-template-columns: 1fr; gap: 8px; }
+  .ai-copy { padding-bottom: 0; }
+  .ai-phones { padding: 32px 0 96px; }
+  .ai-phones .phone { transform: none; }
+  .ai-phones .phone + .phone { transform: translateY(48px); }
 
 }
 
