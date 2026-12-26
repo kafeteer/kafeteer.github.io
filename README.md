@@ -43,8 +43,7 @@ Power Ups' App Store Support URL:
 https://kafeteer.com/powerups/
 ```
 
-Its buttons say "Coming soon to the App Store" and are not links. A comment at the top of
-`powerups/index.html` says how to turn them into download links.
+Power Ups App Store listing: https://apps.apple.com/us/app/power-ups/id1236595636
 
 ## Privacy policy URLs
 
