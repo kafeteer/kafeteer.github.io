@@ -13,16 +13,19 @@ ink `#302D3E`, accent `#0099FF`. Auto light/dark via `prefers-color-scheme`.
 index.html                  app list
 <app>/privacy.html          privacy policy per app
 zaimu/index.html            Zaimu page, doubles as its App Store Support URL
+powerups/index.html         Power Ups page, doubles as its App Store Support URL
 assets/style.css            styles shared by the app list and privacy pages
 assets/zaimu.css            the Zaimu landing page (self-contained, warm Zaimu palette)
-assets/zaimu.js             Zaimu page: sticky nav state and reveal-on-scroll
+assets/powerups.css         the Power Ups landing page (self-contained, the app's colors)
+assets/zaimu.js             Zaimu and Power Ups pages: sticky nav state and reveal-on-scroll
 assets/zaimu/*              Zaimu screenshots (web JPEGs), logo mark and social image
+assets/powerups/*           Power Ups screenshots (names only, no Nintendo artwork) and social image
 assets/icons/*.png          App Store artwork, 256px
-assets/fonts/*.woff2        self-hosted Inter + Inter Tight (latin subsets)
+assets/fonts/*.woff2        self-hosted Inter + Inter Tight, and Nunito for Power Ups (latin subsets)
 .nojekyll                   skip Jekyll processing
 ```
 
-Apps: `billpad`, `expensepad`, `shoppad`, `incomepad`, `paletteer`, `zaimu`.
+Apps: `billpad`, `expensepad`, `shoppad`, `incomepad`, `paletteer`, `zaimu`, `powerups`.
 
 ## Support URL
 
@@ -33,6 +36,15 @@ https://kafeteer.com/zaimu/
 ```
 
 Zaimu App Store listing: https://apps.apple.com/app/id6783542375
+
+Power Ups' App Store Support URL:
+
+```
+https://kafeteer.com/powerups/
+```
+
+Its buttons say "Coming soon to the App Store" and are not links. A comment at the top of
+`powerups/index.html` says how to turn them into download links.
 
 ## Privacy policy URLs
 
@@ -45,6 +57,7 @@ https://kafeteer.github.io/shoppad/privacy.html
 https://kafeteer.github.io/incomepad/privacy.html
 https://kafeteer.github.io/paletteer/privacy.html
 https://kafeteer.com/zaimu/privacy
+https://kafeteer.com/powerups/privacy
 ```
 
 Policy text was copied from the previous WordPress and Framer pages. Billpad uses the
