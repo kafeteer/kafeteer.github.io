@@ -336,6 +336,8 @@ a.btn:hover { transform: translateY(-1px); }
 .facts div { padding-top: 16px; border-top: 3px solid var(--accent); color: var(--muted); }
 .facts strong { display: block; color: var(--ink); font-size: 21px; font-weight: 900; }
 
+.policy { margin-top: 32px; color: var(--muted); }
+
 /* ---------- Questions and contact ---------- */
 
 .support { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: start; margin-top: 32px; }
