@@ -214,6 +214,14 @@ body {
   :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-actions .pill { height: 34px; margin: -6px 0; padding: 0 14px; }
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -584,6 +592,8 @@ footer .sep { opacity: 0.5; }
 /* A restrained entrance: each block settles in once, on load. Guarded so the
    content is never hidden from anyone who asks for less motion. */
 @media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
   .reveal {
     opacity: 0;
     transform: translateY(10px);
