@@ -586,6 +586,9 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
 }
 
 @media (max-width: 360px) {
+  .tile-wide { padding-right: 16px; padding-left: 16px; }
+  .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .swatches i { width: 26px; height: 26px; }
   .stage b, .wants em { font-size: 14px; }
   .wants .card { padding: 10px 12px; }
   .nav-download { display: none; }
