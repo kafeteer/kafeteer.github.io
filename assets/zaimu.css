@@ -622,6 +622,10 @@ a { color: var(--brand-text); }
 .tile .pair .phone { width: min(44%, 270px); height: max-content; }
 .tile .pair .phone + .phone { margin-top: 56px; }
 
+/* A whole device in Apple's own frame, never cropped. */
+.tile.device { padding-bottom: 30px; }
+.tile.device > img { flex: 1; min-height: 0; width: 100%; margin-top: 28px; object-fit: contain; }
+
 /* A piece of the screen lifted above the phone, as on the App Store posters:
    a notification or a Live Activity. */
 .callout {
@@ -980,4 +984,9 @@ footer a:hover { color: var(--ink); }
   .merge-arrow { width: 36px; }
   .nav-actions .btn { display: none; }
   footer nav { margin-left: 0; }
+}
+
+@media (max-width: 680px) {
+  .tile.device { height: auto; }
+  .tile.device > img { flex: none; height: auto; }
 }
